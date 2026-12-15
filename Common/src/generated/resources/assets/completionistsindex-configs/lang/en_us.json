@@ -1,0 +1,17 @@
+{
+  "completionistsindex.configuration.hidden_creative_tabs": "Hidden Creative Tabs",
+  "completionistsindex.configuration.hidden_creative_tabs.button": "Edit",
+  "completionistsindex.configuration.hidden_creative_tabs.tooltip": "§eCreative mode tabs containing items inaccessible in survival that should be excluded from the item groups, such as the operator items tab. §r\n§6Format for every entry is \"<namespace>:<path>\". Tags are supported, must be in the format of \"#<namespace>:<path>\". Namespace may be omitted to use \"minecraft\" by default. May use asterisk as wildcard parameter via pattern matching, e.g. \"minecraft:*_shulker_box\" to match all shulker boxes no matter of color. Begin an entry with \"!\" to make sure it is excluded, useful e.g. when it has already been matched by another pattern.§r\n§eDefault Value: [minecraft:op_blocks]§r",
+  "completionistsindex.configuration.index_button_screen": "Index Button Screen",
+  "completionistsindex.configuration.index_button_screen.button": "Edit",
+  "completionistsindex.configuration.index_button_screen.tooltip": "§eChoose which screens to add the Completionist's Index button to.§r\n§6Default Value: PAUSE_MENU§r\n§eAllowed Values: PAUSE_MENU, INVENTORY_MENU, BOTH§r",
+  "completionistsindex.configuration.indexed_items": "Indexed Items",
+  "completionistsindex.configuration.indexed_items.button": "Edit",
+  "completionistsindex.configuration.indexed_items.tooltip": "§eA list for overriding all items in the index, no other items are included.§r\n§6Default Value: []§r",
+  "completionistsindex.configuration.section.completionistsindex.client.toml": "%s Client Settings",
+  "completionistsindex.configuration.section.completionistsindex.client.toml.title": "%s Client Configuration",
+  "completionistsindex.configuration.title": "%s Configuration",
+  "completionistsindex.configuration.unobtainable_items": "Unobtainable Items",
+  "completionistsindex.configuration.unobtainable_items.button": "Edit",
+  "completionistsindex.configuration.unobtainable_items.tooltip": "§eAdd items to this list that should be excluded from the index, intended for creative-only items such as spawn eggs.§r\n§6Format for every entry is \"<namespace>:<path>\". Tags are supported, must be in the format of \"#<namespace>:<path>\". Namespace may be omitted to use \"minecraft\" by default. May use asterisk as wildcard parameter via pattern matching, e.g. \"minecraft:*_shulker_box\" to match all shulker boxes no matter of color. Begin an entry with \"!\" to make sure it is excluded, useful e.g. when it has already been matched by another pattern.§r\n§eDefault Value: [minecraft:barrier, minecraft:bedrock, minecraft:budding_amethyst, minecraft:chain_command_block, minecraft:chorus_plant, minecraft:command_block, minecraft:command_block_minecart, minecraft:dirt_path, minecraft:end_portal_frame, minecraft:farmland, minecraft:frogspawn, minecraft:infested_chiseled_stone_bricks, minecraft:infested_cobblestone, minecraft:infested_cracked_stone_bricks, minecraft:infested_deepslate, minecraft:infested_mossy_stone_bricks, minecraft:infested_stone, minecraft:infested_stone_bricks, minecraft:petrified_oak_slab, minecraft:player_head, minecraft:reinforced_deepslate, minecraft:repeating_command_block, minecraft:spawner, minecraft:structure_block, minecraft:structure_void, minecraft:trial_spawner, minecraft:vault, *:*_spawn_egg]§r"
+}
