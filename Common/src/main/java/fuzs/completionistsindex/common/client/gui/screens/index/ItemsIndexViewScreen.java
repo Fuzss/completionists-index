@@ -6,10 +6,10 @@ import fuzs.completionistsindex.common.CompletionistsIndex;
 import fuzs.completionistsindex.common.client.gui.components.index.IndexViewEntry;
 import fuzs.completionistsindex.common.client.gui.components.index.IndexViewSingleEntry;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.*;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.KeyEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.server.IntegratedServer;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.server.level.ServerPlayer;
@@ -118,8 +118,8 @@ public class ItemsIndexViewScreen extends IndexViewScreen<StatsSorting> {
 
     private void setEditingPermitted(boolean isEditingPermitted) {
         this.isEditingPermitted = isEditingPermitted;
-        this.enableEditingButton.visible = !isEditingPermitted;
-        this.disableEditingButton.visible = isEditingPermitted;
+        this.enableEditingButton.setVisible(!isEditingPermitted);
+        this.disableEditingButton.setVisible(isEditingPermitted);
     }
 
     @Override
@@ -133,10 +133,10 @@ public class ItemsIndexViewScreen extends IndexViewScreen<StatsSorting> {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(guiGraphics, mouseX, mouseY, partialTick);
+    public void extractBackground(GuiGraphicsExtractor guiGraphics) {
+        super.extractBackground(guiGraphics);
         if (this.serverPlayer != null) {
-            guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED,
+            guiGraphics.blitSprite(GuiPipeline.TEXTURED,
                     BUTTON_BACKGROUND_SPRITE,
                     this.leftPos + 316 - 6 - 26 * 2 - 3,
                     this.topPos - 23,

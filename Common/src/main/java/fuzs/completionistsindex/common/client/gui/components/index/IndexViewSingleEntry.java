@@ -85,7 +85,7 @@ public class IndexViewSingleEntry extends IndexViewEntry<ItemsIndexViewScreen> {
             }
 
             this.initialize(statsCounter);
-            this.screen.minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+            this.screen.minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
             return true;
         } else {
             return false;

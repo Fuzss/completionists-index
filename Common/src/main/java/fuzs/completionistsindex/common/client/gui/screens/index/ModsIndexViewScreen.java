@@ -95,8 +95,8 @@ public class ModsIndexViewScreen extends IndexViewScreen<IndexGroup> {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-        super.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
+        super.extractRenderState(guiGraphics);
         if (this.isLoading) {
             guiGraphics.text(this.font,
                     PENDING_TEXT,

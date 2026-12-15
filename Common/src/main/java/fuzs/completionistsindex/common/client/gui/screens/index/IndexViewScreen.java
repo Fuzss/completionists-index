@@ -5,6 +5,7 @@ import fuzs.completionistsindex.common.CompletionistsIndex;
 import fuzs.completionistsindex.common.client.gui.components.index.IndexViewEntry;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.*;
 import net.minecraft.client.gui.navigation.ScreenAxis;
 import net.minecraft.client.gui.navigation.ScreenRectangle;
@@ -12,7 +13,6 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -156,21 +156,21 @@ public abstract class IndexViewScreen<T extends SortProvider<T>> extends StatsUp
     protected abstract void setSortProvider(T sortProvider);
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-        super.extractBackground(guiGraphics, mouseX, mouseY, partialTick);
-        guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED,
+    public void extractBackground(GuiGraphicsExtractor guiGraphics) {
+        super.extractBackground(guiGraphics);
+        guiGraphics.blitSprite(GuiPipeline.TEXTURED,
                 SEARCH_BACKGROUND_SPRITE,
                 this.leftPos + (this.imageWidth / 2 - 146) / 2,
                 this.topPos - 23,
                 146,
                 23);
-        guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED,
+        guiGraphics.blitSprite(GuiPipeline.TEXTURED,
                 BUTTON_BACKGROUND_SPRITE,
                 this.leftPos + this.imageWidth - 6 - 26,
                 this.topPos - 23,
                 26,
                 23);
-        guiGraphics.blit(RenderPipelines.GUI_TEXTURED,
+        guiGraphics.blit(GuiPipeline.TEXTURED,
                 INDEX_LOCATION,
                 this.leftPos,
                 this.topPos,
@@ -195,12 +195,12 @@ public abstract class IndexViewScreen<T extends SortProvider<T>> extends StatsUp
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
         this.setFocused(null);
-        super.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
-        this.searchBox.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+        super.extractRenderState(guiGraphics);
+        this.searchBox.extractRenderState(guiGraphics);
         if (this.pages != null && !this.pages.isEmpty()) {
-            this.pages.get(this.currentPage).extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+            this.pages.get(this.currentPage).extractRenderState(guiGraphics);
         }
     }
 
@@ -235,13 +235,14 @@ public abstract class IndexViewScreen<T extends SortProvider<T>> extends StatsUp
 
     private void setCurrentPage(int newPage) {
         this.currentPage = newPage;
-        this.turnPageBackwards.visible = this.turnPageForwards.visible = true;
+        this.turnPageBackwards.setVisible(true);
+        this.turnPageForwards.setVisible(true);
         if (newPage == 0) {
-            this.turnPageBackwards.visible = false;
+            this.turnPageBackwards.setVisible(false);
         }
 
         if (newPage >= this.getAllPages() - 1) {
-            this.turnPageForwards.visible = false;
+            this.turnPageForwards.setVisible(false);
         }
 
         this.leftPageIndicator = Component.translatable("book.pageIndicator", newPage * 2 + 1, this.getAllPages() * 2);
@@ -337,19 +338,19 @@ public abstract class IndexViewScreen<T extends SortProvider<T>> extends StatsUp
         }
 
         @Override
-        public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+        public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
             this.renderPageSide(guiGraphics,
-                    mouseX,
-                    mouseY,
-                    partialTick,
+                    guiGraphics.mouseX(),
+                    guiGraphics.mouseY(),
+                    guiGraphics.partialTicks(),
                     this.screen.leftPos + 16,
                     this.screen.topPos + 26,
                     0,
                     7);
             this.renderPageSide(guiGraphics,
-                    mouseX,
-                    mouseY,
-                    partialTick,
+                    guiGraphics.mouseX(),
+                    guiGraphics.mouseY(),
+                    guiGraphics.partialTicks(),
                     this.screen.leftPos + 167,
                     this.screen.topPos + 26,
                     7,

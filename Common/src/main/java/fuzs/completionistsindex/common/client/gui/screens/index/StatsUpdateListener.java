@@ -26,12 +26,12 @@ public abstract class StatsUpdateListener extends StatsScreen {
     }
 
     /**
-     * @see Screen#extractRenderState(GuiGraphicsExtractor, int, int, float)
+     * @see Screen#extractRenderState(GuiGraphicsExtractor)
      */
     @Override
-    public void extractRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
+    public void extractRenderState(GuiGraphicsExtractor guiGraphics) {
         for (Renderable renderable : this.renderables) {
-            renderable.extractRenderState(guiGraphics, mouseX, mouseY, partialTick);
+            renderable.extractRenderState(guiGraphics);
         }
     }
 

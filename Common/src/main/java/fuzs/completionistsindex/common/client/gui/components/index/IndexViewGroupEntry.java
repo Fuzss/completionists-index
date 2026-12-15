@@ -9,8 +9,8 @@ import fuzs.puzzleslib.common.api.client.gui.v2.GuiGraphicsHelper;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -80,8 +80,8 @@ public class IndexViewGroupEntry extends IndexViewEntry<ModsIndexViewScreen> {
     @Override
     public void renderBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick, int posX, int posY) {
         super.renderBackground(guiGraphics, mouseX, mouseY, partialTick, posX, posY);
-        guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, PROGRESS_BACKGROUND_SPRITE, posX + 24, posY + 11, 91, 5);
-        guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED,
+        guiGraphics.blitSprite(GuiPipeline.TEXTURED, PROGRESS_BACKGROUND_SPRITE, posX + 24, posY + 11, 91, 5);
+        guiGraphics.blitSprite(GuiPipeline.TEXTURED,
                 PROGRESS_SPRITE,
                 91,
                 5,
@@ -121,7 +121,7 @@ public class IndexViewGroupEntry extends IndexViewEntry<ModsIndexViewScreen> {
         this.screen.minecraft.gui.setScreen(new ItemsIndexViewScreen(this.screen,
                 this.screen.isInGameUi(),
                 this.items));
-        this.screen.minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+        this.screen.minecraft.getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK));
         return true;
     }
 }

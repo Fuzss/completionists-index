@@ -7,9 +7,9 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.ActiveTextCollector;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.gui.GuiPipeline;
+import net.minecraft.client.gui.components.inventory.SlotWidget;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.Style;
 import net.minecraft.resources.Identifier;
@@ -107,16 +107,16 @@ public abstract class IndexViewEntry<S extends IndexViewScreen<?>> {
     public abstract boolean mouseClicked(MouseButtonEvent mouseButtonEvent);
 
     protected void renderBackground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick, int posX, int posY) {
-        guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, ITEM_BOX_SPRITE, posX, posY, 18, 18);
+        guiGraphics.blitSprite(GuiPipeline.TEXTURED, ITEM_BOX_SPRITE, posX, posY, 18, 18);
         if (this.isCollected()) {
-            guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, CHECKED_TICK_BOX_SPRITE, posX + 124, posY + 4, 10, 10);
+            guiGraphics.blitSprite(GuiPipeline.TEXTURED, CHECKED_TICK_BOX_SPRITE, posX + 124, posY + 4, 10, 10);
         } else {
-            guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, EMPTY_TICK_BOX_SPRITE, posX + 124, posY + 4, 10, 10);
+            guiGraphics.blitSprite(GuiPipeline.TEXTURED, EMPTY_TICK_BOX_SPRITE, posX + 124, posY + 4, 10, 10);
         }
 
         if (this.isMouseOver(posX, posY, mouseX, mouseY)) {
             if (this.isClickable()) {
-                guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, HIGHLIGHT_BOX_SPRITE, posX - 2, posY - 2, 140, 22);
+                guiGraphics.blitSprite(GuiPipeline.TEXTURED, HIGHLIGHT_BOX_SPRITE, posX - 2, posY - 2, 140, 22);
             }
 
             this.screen.handleHoveringCursor(guiGraphics);
@@ -127,8 +127,8 @@ public abstract class IndexViewEntry<S extends IndexViewScreen<?>> {
 
     protected void renderForeground(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick, int posX, int posY, Font font) {
         if (this.isHoveringSlot(posX, posY, mouseX, mouseY)) {
-            guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED,
-                    AbstractContainerScreen.SLOT_HIGHLIGHT_BACK_SPRITE,
+            guiGraphics.blitSprite(GuiPipeline.TEXTURED,
+                    SlotWidget.SLOT_HIGHLIGHT_BACK_SPRITE,
                     posX + 1 - 4,
                     posY + 1 - 4,
                     24,
@@ -137,8 +137,8 @@ public abstract class IndexViewEntry<S extends IndexViewScreen<?>> {
 
         guiGraphics.item(this.itemStack, posX + 1, posY + 1);
         if (this.isHoveringSlot(posX, posY, mouseX, mouseY)) {
-            guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED,
-                    AbstractContainerScreen.SLOT_HIGHLIGHT_FRONT_SPRITE,
+            guiGraphics.blitSprite(GuiPipeline.TEXTURED,
+                    SlotWidget.SLOT_HIGHLIGHT_FRONT_SPRITE,
                     posX + 1 - 4,
                     posY + 1 - 4,
                     24,
@@ -187,7 +187,7 @@ public abstract class IndexViewEntry<S extends IndexViewScreen<?>> {
             guiGraphics.text(font, text, minX - (int) g, j, color, false);
             guiGraphics.disableScissor();
         } else {
-            int l = Mth.clamp(centerX, minX + i / 2, maxX - i / 2);
+            int l = Math.clamp(centerX, minX + i / 2, maxX - i / 2);
             FormattedCharSequence formattedCharSequence = text.getVisualOrderText();
             guiGraphics.text(font, text, l - font.width(formattedCharSequence) / 2, j, color, false);
         }
